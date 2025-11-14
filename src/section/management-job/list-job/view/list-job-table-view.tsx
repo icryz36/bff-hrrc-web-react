@@ -233,7 +233,11 @@ const ListJobTableView = ({
             <Button variant="outlined" color="neutral" onClick={isOpenConfirmDeleteDialog.onFalse}>
               Cancel
             </Button>
-            <Button variant="contained" sx={{ backgroundColor: '#E31837' }}>
+            <Button
+              variant="contained"
+              sx={{ backgroundColor: 'error.main' }}
+              onClick={isOpenConfirmDeleteDialog.onFalse}
+            >
               Delete
             </Button>
           </Stack>

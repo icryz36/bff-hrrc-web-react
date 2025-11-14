@@ -10,7 +10,7 @@ import {
   listClasses,
   menuClasses,
 } from '@mui/material';
-import IconifyIcon from 'components/base/IconifyIcon.tsx';
+import IconifyIcon from 'components/base/IconifyIcon';
 import EllipsisHorizontalIcon from 'components/icons/EllipsisHorizontalIcon';
 
 interface DashboardMenuProps {
@@ -99,7 +99,7 @@ const DashboardMenu = ({
             {...rest}
           >
             <Stack alignItems={'center'} gap={'4px'}>
-              {icon && <IconifyIcon icon={icon} fontSize="18px" color={'#4D595E'} />}
+              {icon && <IconifyIcon icon={icon} fontSize="18px" />}
               {label}
             </Stack>
           </MenuItem>

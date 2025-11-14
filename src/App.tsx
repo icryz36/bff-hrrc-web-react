@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
-import useIcons from 'hooks/useIcons';
 import { useThemeMode } from 'hooks/useThemeMode';
 import AuthProvider from 'providers/AuthProvider';
 import { useSettingsContext } from 'providers/SettingsProvider';
@@ -10,7 +9,6 @@ const App = () => {
   const { pathname } = useLocation();
   const { mode } = useThemeMode();
   const { configDispatch } = useSettingsContext();
-  useIcons();
 
   useEffect(() => {
     window.scrollTo(0, 0);
