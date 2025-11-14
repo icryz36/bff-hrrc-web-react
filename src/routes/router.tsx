@@ -10,9 +10,13 @@ import paths, { rootPaths } from './paths';
 // import GuestGurad from 'components/guard/GuestGurad';
 // import Splash from 'components/loading/Splash';
 
-const Starter = lazy(() => import('pages/others/Starter'));
+const WelcomePage = lazy(() => import('pages/Welcome'));
 
+// jobpost
 const CreateJobPage = lazy(() => import('pages/job/CreateJobPage'));
+const EditJobPage = lazy(() => import('pages/job/EditJobPage'));
+const ListJobPage = lazy(() => import('pages/job/ListJobPage'));
+const DuplicateJobPage = lazy(() => import('pages/job/DuplicateJobPage'));
 
 export const SuspenseOutlet = () => {
   const location = useLocation();
@@ -48,7 +52,7 @@ export const routes: RouteObject[] = [
         children: [
           {
             index: true,
-            element: <Starter />,
+            element: <WelcomePage />,
           },
           {
             path: rootPaths.manageRoot,
@@ -58,6 +62,18 @@ export const routes: RouteObject[] = [
                   {
                     path: paths.createJob,
                     element: <CreateJobPage />,
+                  },
+                  {
+                    path: paths.editJob,
+                    element: <EditJobPage />,
+                  },
+                  {
+                    path: paths.duplicateJob,
+                    element: <DuplicateJobPage />,
+                  },
+                  {
+                    path: paths.listJob,
+                    element: <ListJobPage />,
                   },
                 ],
               },
