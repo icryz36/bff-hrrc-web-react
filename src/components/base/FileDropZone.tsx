@@ -116,7 +116,11 @@ const FileDropZone = ({
           <Typography variant="body1_regular" color="primary.main">
             browse from device
           </Typography>
-          {description && <Typography variant="caption">{description}</Typography>}
+          {description && (
+            <Typography variant="caption" color="textSecondary">
+              {description}
+            </Typography>
+          )}
         </Stack>
       </Box>
       {error && <FormHelperText>{error}</FormHelperText>}

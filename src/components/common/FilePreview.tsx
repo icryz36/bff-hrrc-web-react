@@ -34,7 +34,7 @@ const FilePreview = ({ preview }: FilePreviewProps) => {
     >
       <IconifyIcon
         icon={getFileIcon(preview.format)}
-        sx={{ fontSize: 20, color: 'text.secondary' }}
+        sx={{ fontSize: 20, color: 'primary.main' }}
       />
     </Avatar>
   );
