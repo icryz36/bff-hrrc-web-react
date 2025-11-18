@@ -5,14 +5,15 @@ const ImportCandidateView = () => {
   return (
     <>
       <FileDropZone
-        maxSize={2 * 1024 * 1024}
+        maxSize={50 * 1024 * 1024}
         onDrop={(acceptedFiles) => {
           console.log({ acceptedFiles });
         }}
-        description="รองรับไฟล์ .xlxs, .xls and .csv, ขนาดไฟล์ไม่เกิน is 50 MB"
+        description="รองรับไฟล์ .xlsx, .xls and .csv, ขนาดไฟล์ไม่เกิน is 50 MB"
         accept={{
-          'image/*': ['.png', '.gif', '.jpeg', '.jpg'],
-          'application/pdf': ['.pdf'],
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
+          'application/vnd.ms-excel': ['.xls'],
+          'text/csv': ['.csv'],
         }}
       />
     </>
