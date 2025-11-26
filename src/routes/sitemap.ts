@@ -98,7 +98,7 @@ const sitemap: MenuItem[] = [
         pathName: 'List Candidate',
         active: true,
         icon: 'material-symbols:list-alt-outline-rounded',
-        path: paths.listCandidates,
+        path: paths[404],
       },
       {
         name: 'Calendar',
