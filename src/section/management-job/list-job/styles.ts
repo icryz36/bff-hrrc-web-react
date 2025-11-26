@@ -1,4 +1,3 @@
-import { Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import { DataGrid } from '@mui/x-data-grid';
 
@@ -45,13 +44,9 @@ export const StyledDataGrid = styled(DataGrid)(({ theme }) => ({
     outline: 'none',
     boxShadow: 'none',
   },
-}));
-
-export const StyledTypography2Line = styled(Typography)(() => ({
-  display: '-webkit-box',
-  WebkitBoxOrient: 'vertical',
-  WebkitLineClamp: 2,
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-  whiteSpace: 'normal',
+  '& .row-disabled': {
+    opacity: 0.6,
+    background: theme.palette.grey[200],
+    pointerEvents: 'none',
+  },
 }));

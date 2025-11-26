@@ -18,10 +18,6 @@ const Accordion: Components<Omit<Theme, 'components'>>['MuiAccordion'] = {
       padding: 0,
       outline: 'none',
       borderRadius: '1.5rem !important',
-
-      '&:hover': {
-        backgroundColor: theme.vars.palette.background.elevation1,
-      },
       '&:before': {
         display: 'none',
       },
@@ -84,11 +80,6 @@ export const AccordionDetails: Components<Omit<Theme, 'components'>>['MuiAccordi
     root: ({ theme }) => ({
       padding: theme.spacing(0, 3, 3, 7),
       color: theme.vars.palette.text.secondary,
-
-      [`& .${typographyClasses.root}`]: {
-        fontWeight: 500,
-        color: theme.vars.palette.text.secondary,
-      },
     }),
   },
 };
