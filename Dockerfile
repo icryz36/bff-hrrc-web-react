@@ -73,6 +73,9 @@ RUN mkdir -p /run && chown -R nginx:nginx /run
 COPY --from=builder /app/nginx.conf /etc/nginx/nginx.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 
+# FIX: Override nginx PID to avoid /run/nginx.pid permission issue
+RUN sed -i '1i pid /tmp/nginx.pid;' /etc/nginx/nginx.conf
+
 # ----------------------------------------------------------
 # Run as non-root user (safe)
 # ----------------------------------------------------------
