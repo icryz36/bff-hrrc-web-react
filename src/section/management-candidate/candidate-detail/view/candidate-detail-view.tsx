@@ -1,9 +1,11 @@
 import { useParams } from 'react-router';
-import { Avatar, Box, Container, Stack, Typography } from '@mui/material';
+import { Alert, Avatar, Box, Container, Stack, Typography } from '@mui/material';
 import { useQuery } from '@tanstack/react-query';
 import { useCandidateQuery } from 'services/candidate/query';
 import { TCandidateData } from 'types/candidate';
+import IconifyIcon from 'components/base/IconifyIcon';
 import AccordionCustom from 'components/common/AccordionCustom';
+import DataGridSkeleton from 'components/common/DataGridSkeleton';
 import AppliedJobTable from '../components/applied-job-table';
 import FileDownloadBox from '../components/file-download-box';
 import InformationBox from '../components/information-box';
@@ -11,12 +13,12 @@ import InformationBox from '../components/information-box';
 const CandidateDetailView = () => {
   const { id = '' } = useParams();
 
-  const { data: candidateDetail } = useQuery({
+  const { data: candidateDetail, isLoading } = useQuery({
     ...useCandidateQuery.detail({ candidateId: id }),
     enabled: !!id,
   });
 
-  const { jobApplications, candidate, ducuments } = candidateDetail || ({} as TCandidateData);
+  const { jobApplications, candidate, documents } = candidateDetail || ({} as TCandidateData);
 
   const accordionData = [
     {
@@ -32,7 +34,7 @@ const CandidateDetailView = () => {
         <InformationBox
           background
           rows={[
-            { label: 'Gender', value: candidate?.gender },
+            { label: 'Gender', value: candidate?.gender === 'm' ? 'ชาย' : 'หญิง' },
             { label: 'Age', value: candidate?.age },
             { label: 'Contact No.', value: candidate?.mobileNo },
             { label: 'Email', value: candidate?.email },
@@ -61,7 +63,7 @@ const CandidateDetailView = () => {
     {
       icon: 'mdi:note-text-outline',
       title: 'Application Documents',
-      children: <FileDownloadBox data={ducuments} />,
+      children: <FileDownloadBox data={documents} />,
       defaultExpanded: true,
     },
     {
@@ -146,9 +148,24 @@ const CandidateDetailView = () => {
     },
   ];
 
+  if (isLoading) {
+    return <DataGridSkeleton />;
+  }
+
   return (
     <Container maxWidth="md">
-      <Stack gap={2} alignItems={'center'} py={1}>
+      {candidate?.isBlacklist && (
+        <Alert
+          color="error"
+          icon={<IconifyIcon icon="tdesign:close-octagon" />}
+          sx={{
+            fontSize: 24,
+          }}
+        >
+          Black List : {candidate?.blacklistReason || '-'}
+        </Alert>
+      )}
+      <Stack gap={2} alignItems={'center'} mt={2} py={1}>
         <Avatar
           src=""
           sx={{
@@ -159,11 +176,11 @@ const CandidateDetailView = () => {
         />
         <Stack direction={'column'} gap={1}>
           <Typography variant="h5">
-            {candidateDetail?.candidate?.title?.titleNameEn} {candidateDetail?.candidate?.nameEn}{' '}
-            {candidateDetail?.candidate?.surnameEn} ({candidateDetail?.candidate?.nickname})
+            {candidateDetail?.candidate?.title?.titleNameTh} {candidateDetail?.candidate?.nameTh}{' '}
+            {candidateDetail?.candidate?.surnameTh} ({candidateDetail?.candidate?.nickname})
           </Typography>
           <Typography variant="subtitle2">
-            Candidate Id : {candidateDetail?.candidate?.idNo}{' '}
+            Candidate Id : {candidateDetail?.candidate.candidateId}
           </Typography>
         </Stack>
       </Stack>

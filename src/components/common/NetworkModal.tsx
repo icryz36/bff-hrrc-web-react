@@ -1,6 +1,6 @@
 // components/NetworkModal.tsx
 import { useEffect, useState } from 'react';
-import { Modal, Paper, Stack, Typography } from '@mui/material';
+import { Button, Modal, Paper, Stack, Typography } from '@mui/material';
 
 export function NetworkModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -47,16 +47,20 @@ export function NetworkModal() {
         }}
       >
         <Typography id="modal-modal-title" variant="h6">
-          No internet
+          การเชื่อมต่ออินเตอร์เน็ตขัดข้อง
         </Typography>
         <Stack direction={'column'}>
-          <Typography sx={{ mt: 2 }}>Try:</Typography>
-          <Typography sx={{ pl: 3 }} variant="body2_light">
-            Checking the network cables, modem, and router
+          <Typography sx={{ pt: 3 }} variant="body2_light">
+            ไม่สามารถเชื่อมต่ออินเตอร์เน็ตได้ในขณะนี้
           </Typography>
-          <Typography sx={{ pl: 3 }} variant="body2_light">
-            Reconnecting to Wi-Fi
+          <Typography sx={{ pb: 2 }} variant="body2_light">
+            กรุณาตรวจสอบการเชื่อมต่อและลองใหม่อีกครั้ง
           </Typography>
+        </Stack>
+        <Stack justifyContent="flex-end">
+          <Button onClick={() => setIsOpen(false)} variant="contained" size="small" color="primary">
+            Close
+          </Button>
         </Stack>
       </Paper>
     </Modal>

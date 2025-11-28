@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from 'react';
+import { FC } from 'react';
 import { Checkbox, Chip, FormControlLabel, Grid, Paper, Stack, Typography } from '@mui/material';
 import Drawer, { drawerClasses } from '@mui/material/Drawer';
 import { useQuery } from '@tanstack/react-query';
@@ -15,9 +15,6 @@ interface IListJobDetailComponentProps {
 }
 
 const ListJobDetailComponent: FC<IListJobDetailComponentProps> = ({ open, onClose, jobPostId }) => {
-  // api ---------------------------------------------------------------
-  const [isBigEvent, setIsBigEvent] = useState(false);
-
   const query = useJobpostQuery.detail({
     jobPostId: jobPostId ?? '',
   });
@@ -27,22 +24,10 @@ const ListJobDetailComponent: FC<IListJobDetailComponentProps> = ({ open, onClos
   const { data: usersList = [] } = useQuery(useMasterDataQuery.users());
 
   const jobData = data?.data;
-
-  // value ---------------------------------------------------------------
-
   const recruiterNames = usersList
     ?.filter((user) => jobData?.recruiterUserId?.includes(user?.userId))
     ?.map((user) => `${user?.name} ${user?.surname}`)
     ?.join(', ');
-
-  useEffect(() => {
-    if (jobData?.isBigEvent !== undefined) {
-      console.log('jobData.isBigEvent', jobData.isBigEvent);
-      setIsBigEvent(jobData.isBigEvent);
-    }
-  }, [jobData]);
-
-  // ---------------------------------------------------------------------
 
   const InfoRow = ({
     label,
@@ -54,7 +39,11 @@ const ListJobDetailComponent: FC<IListJobDetailComponentProps> = ({ open, onClos
     gap?: number;
   }) => (
     <Stack direction="row" gap={gap}>
-      <Typography variant="subtitle2_bold" color="text.primary" sx={{ whiteSpace: 'pre-line' }}>
+      <Typography
+        variant="subtitle2_bold"
+        color="text.primary"
+        sx={{ whiteSpace: 'pre-line', minWidth: '65px' }}
+      >
         {label} :
       </Typography>
       <Typography
@@ -115,7 +104,9 @@ const ListJobDetailComponent: FC<IListJobDetailComponentProps> = ({ open, onClos
           </Typography>
 
           <FormControlLabel
-            control={<Checkbox name="checked" checked={isBigEvent} color="default" />}
+            control={
+              <Checkbox name="checked" checked={!!jobData?.isBigEvent} color="default" disabled />
+            }
             label={
               <Typography variant="subtitle2" color="text.secondary">
                 Big Event
@@ -178,9 +169,17 @@ const ListJobDetailComponent: FC<IListJobDetailComponentProps> = ({ open, onClos
                 </Grid>
               ))
             ) : (
-              <Typography variant="subtitle2_bold" color="text.primary">
-                -
-              </Typography>
+              <Grid container spacing={2}>
+                <Grid size={{ md: 4 }}>
+                  <InfoRow label={`Position No.\nFrom HRMS`} value="-" gap={4} />
+                </Grid>
+                <Grid size={{ md: 4 }}>
+                  <InfoRow label={`Rationale of\nVacancy`} value="-" gap={4} />
+                </Grid>
+                <Grid size={{ md: 4 }}>
+                  <InfoRow label={`Source of\nRecruitment`} value="-" gap={4} />
+                </Grid>
+              </Grid>
             )}
           </Stack>
         </Paper>
