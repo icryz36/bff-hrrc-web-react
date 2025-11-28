@@ -1,5 +1,5 @@
 # ----------------------------------------------------------
-# Stage 1: Build Stage
+# Stage 1: Build Stage (Node.js)
 # ----------------------------------------------------------
 FROM node:24.11.0-alpine3.22 AS builder
 
@@ -21,26 +21,25 @@ RUN if [ -f ".env.${NODE_ENV}" ]; then \
 COPY . .
 RUN npm run build:uat
 
+
 # ----------------------------------------------------------
-# Stage 2: Runtime (Nginx)
+# Stage 2: Runtime Stage (Nginx)
 # ----------------------------------------------------------
 FROM nginx:1.29-alpine3.22
 
 RUN apk update --no-cache && \
     apk add --no-cache tzdata
 
-# timezone
+# Set timezone
 RUN cp /usr/share/zoneinfo/Asia/Bangkok /etc/localtime
 
-# ------------------------------
-# Dynamic port
-# ------------------------------
+# Allow dynamic port
 ARG APPLICATION_PORT=8001
 ENV APPLICATION_PORT=${APPLICATION_PORT}
 EXPOSE ${APPLICATION_PORT}
 
 # ----------------------------------------------------------
-# 🔧 FIX: Create required Nginx cache directories
+# 🔧 FIX 1: Create directories used in nginx.conf (proxy_cache_path)
 # ----------------------------------------------------------
 RUN mkdir -p \
       /data/nginx/cache \
@@ -52,10 +51,10 @@ RUN mkdir -p \
     && chown -R nginx:nginx /data/nginx
 
 # ----------------------------------------------------------
-# 🔧 (Optional but recommended)
-# Also fix default nginx cache directory
+# 🔧 FIX 2: Create Nginx default temp directories
 # ----------------------------------------------------------
 RUN mkdir -p \
+      /var/cache/nginx \
       /var/cache/nginx/client_temp \
       /var/cache/nginx/proxy_temp \
       /var/cache/nginx/fastcgi_temp \
@@ -64,12 +63,19 @@ RUN mkdir -p \
     && chown -R nginx:nginx /var/cache/nginx
 
 # ----------------------------------------------------------
-# Copy configurations and static assets
+# 🔧 FIX 3: Fix /run/nginx.pid (permission denied)
+# ----------------------------------------------------------
+RUN mkdir -p /run && chown -R nginx:nginx /run
+
+# ----------------------------------------------------------
+# Copy config + static files
 # ----------------------------------------------------------
 COPY --from=builder /app/nginx.conf /etc/nginx/nginx.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Run as nginx user
+# ----------------------------------------------------------
+# Run as non-root user (safe)
+# ----------------------------------------------------------
 USER nginx
 
 CMD ["nginx", "-g", "daemon off;"]
