@@ -6,21 +6,12 @@ FROM node:24.11.0-alpine3.22 AS builder
 RUN apk update --no-cache
 WORKDIR /app
 
-# ------------------------------
-# Build-time environment variables
-# ------------------------------
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 
-# ------------------------------
-# Install dependencies
-# ------------------------------
 COPY package.json package-lock.json ./
 RUN npm install
 
-# ------------------------------
-# Handle environment file
-# ------------------------------
 RUN if [ -f ".env.${NODE_ENV}" ]; then \
         cp ".env.${NODE_ENV}" .env; \
     else \
@@ -38,23 +29,33 @@ FROM nginx:1.29-alpine3.22
 RUN apk update --no-cache && \
     apk add --no-cache tzdata
 
-# Set timezone
+# timezone
 RUN cp /usr/share/zoneinfo/Asia/Bangkok /etc/localtime
 
 # ------------------------------
-# Accept runtime port from build-arg
+# Dynamic port
 # ------------------------------
 ARG APPLICATION_PORT=8001
 ENV APPLICATION_PORT=${APPLICATION_PORT}
-
-# EXPOSE dynamic port
 EXPOSE ${APPLICATION_PORT}
 
 # ----------------------------------------------------------
-# FIX: Nginx permission denied on /var/cache/nginx
+# 🔧 FIX: Create required Nginx cache directories
 # ----------------------------------------------------------
 RUN mkdir -p \
-      /var/cache/nginx \
+      /data/nginx/cache \
+      /data/nginx/cache/client_temp \
+      /data/nginx/cache/proxy_temp \
+      /data/nginx/cache/fastcgi_temp \
+      /data/nginx/cache/uwsgi_temp \
+      /data/nginx/cache/scgi_temp \
+    && chown -R nginx:nginx /data/nginx
+
+# ----------------------------------------------------------
+# 🔧 (Optional but recommended)
+# Also fix default nginx cache directory
+# ----------------------------------------------------------
+RUN mkdir -p \
       /var/cache/nginx/client_temp \
       /var/cache/nginx/proxy_temp \
       /var/cache/nginx/fastcgi_temp \
@@ -63,12 +64,12 @@ RUN mkdir -p \
     && chown -R nginx:nginx /var/cache/nginx
 
 # ----------------------------------------------------------
-# Nginx configuration + build output
+# Copy configurations and static assets
 # ----------------------------------------------------------
 COPY --from=builder /app/nginx.conf /etc/nginx/nginx.conf
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Switch to non-root (security best practice)
+# Run as nginx user
 USER nginx
 
 CMD ["nginx", "-g", "daemon off;"]
